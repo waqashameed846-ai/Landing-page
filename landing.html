@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title> WH | Modern Digital Solutions</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* reusable section spacing */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 56px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f172a, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(105deg, #2563eb, #1e40af);
+      color: white;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 30px -10px rgba(37, 99, 235, 0.45);
+      background: linear-gradient(105deg, #3b82f6, #1e3a8a);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    .btn-outline:hover {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #0f172a, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links li a:hover {
+      color: #2563eb;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #0f172a;
+      transition: 0.2s;
+    }
+
+    /* hero section */
+    .hero {
+      padding: 60px 0 40px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-badge {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 6px 16px;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #475569;
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      flex: 1;
+      background: linear-gradient(145deg, #f8fafc, #eef2ff);
+      border-radius: 48px;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .hero-visual i {
+      font-size: 8rem;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero-visual p {
+      color: #3b82f6;
+      font-weight: 500;
+    }
+
+    /* features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eef2ff;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.12);
+      border-color: #cbdffc;
+    }
+
+    .feature-icon {
+      font-size: 2.8rem;
+      color: #2563eb;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: #475569;
+    }
+
+    /* testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: #fefeff;
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eef2ff;
+      transition: all 0.25s;
+    }
+
+    .testimonial-card:hover {
+      border-color: #bfdbfe;
+    }
+
+    .quote-icon {
+      color: #3b82f6;
+      font-size: 2rem;
+      opacity: 0.7;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      color: #1e293b;
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      background: #d9e6ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #2563eb;
+    }
+
+    .author-info h4 {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .author-info span {
+      font-size: 0.8rem;
+      color: #5b6e8c;
+    }
+
+    /* cta section */
+    .cta-section {
+      background: linear-gradient(115deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 48px;
+      margin: 40px 0 40px;
+      padding: 64px 48px;
+      text-align: center;
+      color: white;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .btn-cta {
+      background: white;
+      color: #0f172a;
+      box-shadow: none;
+    }
+
+    .btn-cta:hover {
+      background: #f1f5f9;
+      transform: translateY(-3px);
+    }
+
+    /* footer */
+    footer {
+      background: #f8fafc;
+      padding: 48px 0 32px;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: #475569;
+      margin-top: 10px;
+      max-width: 260px;
+    }
+
+    .footer-links h4, .footer-social h4 {
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #4b5563;
+      transition: 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #2563eb;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 18px;
+    }
+
+    .social-icons a {
+      background: #e2e8f0;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #1e293b;
+      transition: 0.2s;
+    }
+
+    .social-icons a:hover {
+      background: #2563eb;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      color: #5b6e8c;
+    }
+
+    /* responsive design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+      section {
+        padding: 60px 0;
+      }
+      .navbar {
+        position: relative;
+      }
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: white;
+        padding: 24px 0 20px;
+        gap: 1.5rem;
+        text-align: center;
+        border-radius: 28px;
+        margin-top: 16px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        z-index: 10;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .hero-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-content p {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .hero-visual {
+        width: 100%;
+      }
+      .cta-section {
+        padding: 48px 24px;
+      }
+      .cta-section h2 {
+        font-size: 1.7rem;
+      }
+      .footer-grid {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .section-title {
+        margin-bottom: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+      .btn {
+        padding: 10px 20px;
+      }
+      .feature-card {
+        padding: 28px 20px;
+      }
+    }
+
+    /* small animations */
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content, .hero-visual, .feature-card, .testimonial-card {
+      animation: fadeUp 0.5s ease-out forwards;
+    }
+
+    .feature-card:nth-child(2) { animation-delay: 0.05s; }
+    .feature-card:nth-child(3) { animation-delay: 0.1s; }
+    .feature-card:nth-child(4) { animation-delay: 0.15s; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"> WH</div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fas fa-bolt"></i> Next-gen platform</span>
+          <h1>Craft digital <br>experiences that <span style="color:#2563eb;">scale</span></h1>
+          <p>Powerful, responsive and lightning-fast solutions for modern brands. Elevate your business with a WH’s intelligent ecosystem.</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn btn-primary">Get started <i class="fas fa-arrow-right"></i></a>
+            <a href="#" class="btn btn-outline">Live demo <i class="fas fa-play"></i></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <i class="fas fa-chalkboard-user"></i>
+          <p>✨ AI-driven analytics • Cloud Native</p>
+          <i class="fas fa-chart-line" style="font-size: 2rem; color:#2563eb; margin-top: 12px; display: inline-block;"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section style="background-color: #fefefe;">
+      <div class="container">
+        <h2 class="section-title">Why businesses choose  WH</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+            <h3>Blazing fast</h3>
+            <p>Sub-second response times and optimized delivery for global audiences.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Enterprise security</h3>
+            <p>End-to-end encryption, compliance ready, and advanced threat protection.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <h3>Cloud native</h3>
+            <p>Seamless scalability with zero-downtime deployments across any cloud.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+            <h3>24/7 priority support</h3>
+            <p>Dedicated experts and AI-assisted helpdesk ready to assist you at any time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Trusted by innovators</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+            <div class="testimonial-text">
+              “WH transformed our entire digital pipeline. The responsiveness and modern architecture increased our conversion rate by 34%.”
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-user-astronaut"></i></div>
+              <div class="author-info">
+                <h4>Nina Chen</h4>
+                <span>CTO, Aurora Labs</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+            <div class="testimonial-text">
+              “From design to deployment, the  WH platform gave us the agility we needed. Our team ships features 3x faster now.”
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-brain"></i></div>
+              <div class="author-info">
+                <h4>Marcus Velez</h4>
+                <span>Product Lead, Nexify</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+            <div class="testimonial-text">
+              “The scalability is unmatched.  WH handled our 10x traffic spike on launch day without a single glitch. Highly recommend!”
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-chart-simple"></i></div>
+              <div class="author-info">
+                <h4>Sophia Ramirez</h4>
+                <span>CEO, Elevate Commerce</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="container">
+      <div class="cta-section">
+        <h2>Ready to accelerate your growth?</h2>
+        <p>Join 2,000+ forward-thinking teams building on  WH. Start your free trial today.</p>
+        <a href="#" class="btn btn-cta">Start free trial <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="background: linear-gradient(125deg, #0f172a, #3b82f6); background-clip: text; -webkit-background-clip: text; color: transparent; font-size:1.8rem;">a WH</div>
+          <p>Modern solutions for a connected world. Built for speed, security, and simplicity.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Enterprise</a></li>
+            <li><a href="#">Integrations</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h4>Connect</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025  WH, Inc. All rights reserved. Nextgen digital experiences.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile menu toggle script -->
+  <script>
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    const navLinkItems = document.querySelectorAll('.nav-links li a');
+
+    function toggleMenu() {
+      navLinks.classList.toggle('active');
+      // change icon for better accessibility (optional)
+      const icon = hamburger.querySelector('i');
+      if (navLinks.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    if (hamburger) {
+      hamburger.addEventListener('click', toggleMenu);
+    }
+
+    // Close mobile menu when a link is clicked
+    navLinkItems.forEach(link => {
+      link.addEventListener('click', () => {
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          const icon = hamburger.querySelector('i');
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+    });
+
+    // Close menu when resizing above mobile breakpoint (optional but good UX)
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          const icon = hamburger.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      }
+    });
+
+    // smooth scroll for any anchor links (optional, but for better experience)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId !== "#" && targetId !== "") {
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
